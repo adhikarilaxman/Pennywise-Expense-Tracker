@@ -9,6 +9,9 @@ const navigation = [
 
 function AppLayout() {
   const { user, logout } = useAuth();
+  const handleLogout = () => {
+    if (window.confirm('Are you sure you want to log out?')) logout();
+  };
   const initials = user?.name
     ?.split(/\s+/)
     .map((part) => part[0])
@@ -42,7 +45,7 @@ function AppLayout() {
             <strong>Small steps add up.</strong>
             <span>You're building better money habits every day.</span>
           </div>
-          <button className="profile-button" onClick={logout} type="button">
+          <button className="profile-button" onClick={handleLogout} type="button">
             <span className="avatar">{initials || 'U'}</span>
             <span className="profile-copy">
               <strong>{user?.name || 'Your account'}</strong>
