@@ -1,17 +1,13 @@
 import axios from 'axios';
+import { resolveApiBaseUrl } from './apiBaseUrl.js';
 
 export const TOKEN_KEY = 'pennywise-token';
 
-const configuredUrl = (
-  import.meta.env.VITE_API_URL
-  || (import.meta.env.DEV ? 'http://localhost:5000' : '')
-)
-  .replace(/\/+$/, '');
-const baseURL = configuredUrl
-  ? configuredUrl.endsWith('/api')
-    ? configuredUrl
-    : `${configuredUrl}/api`
-  : '/api';
+const baseURL = resolveApiBaseUrl({
+  apiUrl: import.meta.env.VITE_API_URL,
+  isDevelopment: import.meta.env.DEV,
+  isProduction: import.meta.env.PROD
+});
 
 const api = axios.create({
   baseURL,
