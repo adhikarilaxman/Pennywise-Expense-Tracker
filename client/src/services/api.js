@@ -5,8 +5,7 @@ export const TOKEN_KEY = 'pennywise-token';
 
 const baseURL = resolveApiBaseUrl({
   apiUrl: import.meta.env.VITE_API_URL,
-  isDevelopment: import.meta.env.DEV,
-  isProduction: import.meta.env.PROD
+  currentHostname: window.location.hostname
 });
 
 const api = axios.create({
