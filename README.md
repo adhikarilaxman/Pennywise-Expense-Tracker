@@ -149,4 +149,17 @@ These are development/demo credentials only. Do not use them in production.
 
 ## My AI notes
 
-<!-- TODO: Add your AI notes, prompts, or acknowledgements here. -->
+AI tool used: Copilot AI assistant in VS Code.
+
+- **India localization:** AI assistance helped centralize INR formatting,
+  Indian date display, IST month boundaries, and financial-year summaries.
+  The formatter and date-range tests were run and passed.
+- **Login and interface updates:** AI assistance helped refine the login page
+  and add the animated Pennywise mark, sign-out confirmation, and favicon.
+  The client production build and available client tests passed.
+- **Documentation:** AI assistance helped organize the setup instructions,
+  API overview, and demo information. The README content and screenshot links
+  were checked.
+- **Verification:** AI-suggested changes were reviewed, and available builds
+  and tests were run. AI suggestions were treated as drafts rather than
+  accepted without verification.
