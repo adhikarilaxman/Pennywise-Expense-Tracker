@@ -94,6 +94,33 @@ npm run seed --workspace server
 
 The seed script upserts sample records and does not clear the database.
 
+## Vercel deployment
+
+The root `vercel.json` configures this repository as a Vercel Services project:
+
+| Service | Root | Framework | Public path |
+| --- | --- | --- | --- |
+| `client` | `client/` | Vite | All paths not starting with `/api/` |
+| `server` | `server/` | Express | `/api/*` |
+
+The server entrypoint is `server.js`, which connects to MongoDB before starting
+Express. The browser calls the API through the same deployment origin, so the
+client uses relative `/api` requests in production and no service binding is
+needed.
+
+Import the **repository root** as the Vercel project; the service roots are
+already set in `vercel.json`. Add these environment variables in the Vercel
+project settings:
+
+- `MONGODB_URI`: your production MongoDB connection string.
+- `JWT_SECRET`: a private, long, randomly generated secret.
+- `NODE_ENV`: `production`.
+
+Do not commit production secrets or a production `.env` file. `VITE_API_URL`
+is not required on Vercel; leave it unset so the client uses the `/api` rewrite.
+For local development, `client/.env.example` still configures the API at
+`http://localhost:5000`.
+
 Run tests and build the client with:
 
 ```sh
