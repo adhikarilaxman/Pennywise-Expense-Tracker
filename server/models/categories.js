@@ -1,0 +1,23 @@
+export const EXPENSE_CATEGORIES = [
+  'groceries',
+  'rent',
+  'auto_cab',
+  'mobile_recharge',
+  'electricity_bill',
+  'upi_transfers',
+  'dining',
+  'medical',
+  'emi',
+  'subscriptions',
+  'festivals',
+  'housing',
+  'transportation',
+  'food',
+  'utilities',
+  'healthcare',
+  'entertainment',
+  'shopping',
+  'education',
+  'travel',
+  'other'
+];
