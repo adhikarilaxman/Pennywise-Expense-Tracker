@@ -8,7 +8,7 @@ and summaries based on the `Asia/Kolkata` timezone.
 
 ## Features
 
-- Register, log in, and manage an authenticated session.
+- Register, log in, and manage an authenticated session. 
 - Create, edit, filter, sort, and paginate expenses.
 - Set and manage monthly category budgets.
 - View spending summaries by month or Indian financial year (April–March).
